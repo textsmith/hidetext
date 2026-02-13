@@ -1,0 +1,112 @@
+*hidetext.txt*   Focus on specific regions by hiding the rest.
+
+HIDETEXT                                                     *hidetext*
+
+A Vim plugin that makes it easy to work on large documents by narrowing text to the focused line or selection.
+
+======================================================================
+
+TABLE OF CONTENTS                         *hidetext-contents*
+
+1. Introduction                    |hidetext-introduction|
+2. Usage                    |hidetext-usage|
+3. Mappings                    |hidetext-mappings|
+4. SAFETY & CRASH RECOVERY                            |hidetext-safety|
+5. Known Limitations                                       |hidetext-limitations|
+6. License                    |hidetext-license|
+7. Contributing                    |hidetext-contrib|
+8. About                    |hidetext-about|
+======================================================================
+
+
+1. INTRODUCTION                    *hidetext-introduction*
+
+If you regularly work with text, did you ever come across a situation whereby you wanted to work on fewer lines at a time?
+For instance, editing an HTML or Markdown document, 
+
+   1. You don't want to split your document into smaller chunks;
+  2. However, you want a distraction-free environment with only the section you are working on.
+
+ In that case, you needed to just push the rest of the text out of the way and work on one section until it is done. Afterwards, you then had to restore the whole document in place.
+
+This is what _Hidetext_ plugin seeks to help with. It emulates the Emacs `narrow` and `widen` features but using Vim.
+
+Hidetext lets the user work on large text documents with ease. You just choose the text you want to narrow to, then call its `NarrowToSelection` and work on that portion of the document you are interested in. When you are done, you then call `Widen` to restore the rest of the document.
+======================================================================
+
+
+2. USAGE                    *hidetext-usage*
+
+Hidetext provides two commands: `NarrowToSelection` and `Widen`
+
+:NarrowToSelection         *NarrowToSelection*
+  This command works on any lines of selected text in visual mode. Hidetext will hide the rest of the buffer and leave only the selected text as the contents of the document.
+  When not in visual mode, calling this command will narrow to the current line, thus the top and bottom portions of the text will be hidden.
+ 
+:Widen                 *Widen*
+  This command restores the hidden text into the buffer. Simply call it when you are done editing a smaller portion of the text and you will see the top and bottom portions restored. 
+  Vim will restore your cursor and views.
+
+======================================================================
+
+
+3. MAPPINGS                                                 *hidetext-mappings*
+
+The plugin provides the following default mappings:
+
+<leader>-      Narrow to selection (Visual) or current line (Normal).
+<leader>+      Widen and restore the full buffer.
+
+To customize these mappings, add the following to your |.vimrc|:
+>
+    map  <your-key> <Plug>(HideTextNarrow)
+    nmap <your-key> <Plug>(HideTextWiden)
+<
+======================================================================
+
+
+4. SAFETY & CRASH RECOVERY                            *hidetext-safety*
+
+1. AUTO-WIDEN: The plugin automatically restores the full file before
+quitting (|QuitPre|) if you forget to widen the buffer.
+   
+2. RECOVERY: If Vim crashes while a buffer is narrowed, the plugin will 
+   detect the orphaned `.wide` file upon the next open and prompt 
+   you to recover your data.
+
+3. If you prefer to restore the buffer before a write operation, you can create an autocommand with the WritePre  (|WritePre|)event. 
+
+4. STATUSLINE: Use `%{hidetext#Status()}` in your 'statusline' to see
+   a [NARROWED] indicator when active.
+======================================================================
+
+
+5. KNOWN LIMITATIONS                                       *hidetext-limitations*
+
+
+The Hidetext plugin can only work on buffer text that is modifiable. This means that if a file is readonly, it cannot be narrowed. This restriction was made in the consideration that only writable files need to be narrowed during editing end not readonly files. So this limitation is a feature.
+
+======================================================================
+
+
+6. LICENSE                    *hidetext-license*
+
+The Hidetext license is the same as the vim license.
+
+======================================================================
+
+
+7. CONTRIBUTING                    *hidetext-contrib*
+
+Hidetext is a plugin that is still being developed and maintained. If you have any feedback or contribution to make, please send it to textsmith@chinyoka.com
+======================================================================
+
+
+8. ABOUT                    *hidetext-about*
+
+
+Author:  Ishe Chinyoka, the Textsmith <textsmith@chinyoka.com>
+Date: 13 February, 2026
+
+Hidetet was inspired by other plugins and the folding feature of native vim.
+

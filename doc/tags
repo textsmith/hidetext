@@ -1,0 +1,13 @@
+NarrowToSelection	hidetext.txt	/*NarrowToSelection*
+Widen	hidetext.txt	/*Widen*
+hidetext	hidetext.txt	/*hidetext*
+hidetext-about	hidetext.txt	/*hidetext-about*
+hidetext-contents	hidetext.txt	/*hidetext-contents*
+hidetext-contrib	hidetext.txt	/*hidetext-contrib*
+hidetext-introduction	hidetext.txt	/*hidetext-introduction*
+hidetext-license	hidetext.txt	/*hidetext-license*
+hidetext-limitations	hidetext.txt	/*hidetext-limitations*
+hidetext-mappings	hidetext.txt	/*hidetext-mappings*
+hidetext-safety	hidetext.txt	/*hidetext-safety*
+hidetext-usage	hidetext.txt	/*hidetext-usage*
+hidetext.txt	hidetext.txt	/*hidetext.txt*
