@@ -14,27 +14,27 @@ Use your favorite plugin manager:
 
 ### [vim-plug](https://github.com)
 ```vim
-Plug 'thetextsmith/narrowText'
+Plug 'thetextsmith/narrow-text'
 ```
 
 
 ### Lazy.nvim (neovim)
 
 ```lua
-{ "thetextsmith/narrowText" }
+{ "thetextsmith/narrow-text" }
 ```
 
 ### packer.nvim
 
 ```lua
-use 'thetextsmith/narrowText' 
+use 'thetextsmith/narrow-text' 
 ```
 
 
 ### Vim 8+ Native Packages
 
 ```bash
-git clone https://github.com/thetextsmith/narrowText.git ~/.vim/plugins/start/narrowText
+git clone https://github.com/thetextsmith/narrowText.git ~/.vim/plugins/start/narrow-text
 ```
 
 
