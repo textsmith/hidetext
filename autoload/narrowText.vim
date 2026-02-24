@@ -1,5 +1,5 @@
 
-function! hidetext#CheckForRecovery()
+function! narrowText#CheckForRecovery()
     let l:hidden_file = expand('%:p:h') . '/.' . expand('%:p:t') . '.wide'
     
     if filereadable(l:hidden_file)
@@ -13,14 +13,14 @@ function! hidetext#CheckForRecovery()
             let b:is_narrowed = 1
             let b:top_line_count = 0 " Recovery assumes full restoration
             let b:bottom_line_count = 0
-            call hidetext#Widen()
+            call narrowText#Widen()
             echo "Recovery successful."
         endif
     endif
 endfunction
 
 
-function! hidetext#Narrow() range
+function! narrowText#Narrow() range
     if get(b:, 'is_narrowed', 0)
         echohl WarningMsg | echo "Already narrowed! Widen first." | echohl None
         return
@@ -48,13 +48,13 @@ function! hidetext#Narrow() range
     endif
 
     let b:is_narrowed = 1
-    " Update this inside your hidetext#Narrow() function after setting b:is_narrowed = 1
-setlocal statusline=%{hidetext#Status()}%f\ %m\ %r\ %=%l/%L\ %p%%
+    " Update this inside your narrowText#Narrow() function after setting b:is_narrowed = 1
+setlocal statusline=%{narrowText#Status()}%f\ %m\ %r\ %=%l/%L\ %p%%
     setlocal modified
     echo "Narrowed " . (a:firstline == a:lastline ? "current line" : "selection") . "."
 endfunction
 
-function! hidetext#Widen()
+function! narrowText#Widen()
     if !get(b:, 'is_narrowed', 0) | return | endif
     " 1. Save current cursor position in the NARROWED view
 let l:save_cursor = getpos(".")
@@ -105,7 +105,7 @@ let l:save_window_view.lnum += b:top_line_count
     echo "Widened and restored."
 endfunction
 
-function! hidetext#Status()
+function! narrowText#Status()
 " %#GroupName# starts the highlight, %* resets it
     return get(b:, 'is_narrowed', 0) ? '%#HidetextWarning#[NARROWED]%* ' : ''
 endfunction

@@ -1,8 +1,8 @@
-# hidetext.vim 🔍
+# narrowText.vim 🔍
 
-**hidetext.vim** brings Emacs-style "narrow-to-region" to Vim with a focus on persistence and safety. Unlike standard folding, `hidetext` physically isolates your selection, moving the rest of the file into a hidden background file so you can work with zero distractions.
+**narrowText.vim** brings Emacs-style "narrow-to-region" to Vim with a focus on persistence and safety. Unlike standard folding, `narrowText` physically isolates your selection, moving the rest of the file into a hidden background file so you can work with zero distractions.
 
-## Why use hidetext?
+## Why use narrowText?
 - **Distraction-Free**: Narrow your buffer to a single function or paragraph.
 - **Stitched Edits**: New lines added while narrowed are seamlessly integrated back into the original file structure upon widening.
 - **Fail-Safe Recovery**: If Vim crashes, the plugin detects the orphaned `.wide` file on your next visit and offers a full restoration.
@@ -14,27 +14,27 @@ Use your favorite plugin manager:
 
 ### [vim-plug](https://github.com)
 ```vim
-Plug 'textsmith/hidetext'
+Plug 'thetextsmith/narrowText'
 ```
 
 
 ### Lazy.nvim (neovim)
 
 ```lua
-{ "textsmith/hidetext" }
+{ "thetextsmith/narrowText" }
 ```
 
 ### packer.nvim
 
 ```lua
-use 'textsmith/hidetext' 
+use 'thetextsmith/narrowText' 
 ```
 
 
 ### Vim 8+ Native Packages
 
 ```bash
-git clone https://github.com/textsmith/hidetext.git ~/.vim/plugins/start/hidetext
+git clone https://github.com/thetextsmith/narrowText.git ~/.vim/plugins/start/narrowText
 ```
 
 
@@ -58,8 +58,8 @@ nmap <YOUR-PREFERRED-KEYS> <Plug>(HideTextWiden)
 
 ### Statusline Integration
 
-Keep track of your narrowed state by adding `%{hidetext#Status()}` to your statusline:
+Keep track of your narrowed state by adding `%{narrowText#Status()}` to your statusline:
 
 ```vim
-set statusline+=%{hidetext#Status()}
+set statusline+=%{narrowText#Status()}
 ```

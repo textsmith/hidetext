@@ -1,8 +1,8 @@
 if exists('g:loaded_hidetext') | finish | endif
 let g:loaded_hidetext = 1
 
-command! -range NarrowToSelection <line1>,<line2>call hidetext#Narrow()
-command! Widen call hidetext#Widen()
+command! -range NarrowToSelection <line1>,<line2>call narrowText#Narrow()
+command! Widen call narrowText#Widen()
 
 nnoremap <silent> <Plug>(HideTextNarrow) :NarrowToSelection<CR>
 vnoremap <silent> <Plug>(HideTextNarrow) :NarrowToSelection<CR>
@@ -17,9 +17,9 @@ endif
 
 augroup HideTextAuto
     autocmd!
-    " autocmd BufWritePre * if get(b:, 'is_narrowed', 0) | call hidetext#Widen() | endif
-    autocmd QuitPre     * if get(b:, 'is_narrowed', 0) | call hidetext#Widen() | endif
-    autocmd BufReadPost * call hidetext#CheckForRecovery()
+    " autocmd BufWritePre * if get(b:, 'is_narrowed', 0) | call narrowText#Widen() | endif
+    autocmd QuitPre     * if get(b:, 'is_narrowed', 0) | call narrowText#Widen() | endif
+    autocmd BufReadPost * call narrowText#CheckForRecovery()
 augroup END
 
 
